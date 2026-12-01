@@ -1,0 +1,18 @@
+export enum Colors {
+    Primary = "#FF0000",
+    Secondary = "#F83B3B",
+    LightSecondary = "#FFC0C0",
+    Background = "#010101",
+    Black_80 = "#2B2A29",
+    Black_60 = "#5C5C64",
+    Black_30 = "#D2D2D7",
+    White = "#FFFFFF",
+    Extra_White = "#F8F8FA",
+    Text = "#333333",
+    Black = "#000000",
+    Grey = "#E2E3E4",
+    Border = "#747688",
+    Placeholder = "#585858",
+    Disabled = "#474C52",
+    Yellow="#FFB800",
+}

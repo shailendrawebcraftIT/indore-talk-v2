@@ -1,0 +1,54 @@
+# Resolve react_native_pods.rb with node to allow for hoisting
+require Pod::Executable.execute_command('node', ['-p',
+  'require.resolve(
+    "react-native/scripts/react_native_pods.rb",
+    {paths: [process.argv[1]]},
+  )', __dir__]).strip
+
+platform :ios, min_ios_version_supported
+require_relative 'scripts/fix_fmt_consteval'
+prepare_react_native_project!
+
+linkage = ENV['USE_FRAMEWORKS']
+if linkage != nil
+  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
+  # use_frameworks! :linkage => linkage.to_sym
+  use_frameworks! :linkage => :static
+
+end
+
+target 'indoretalk' do
+  config = use_native_modules!
+  use_frameworks! :linkage => :static
+  $RNFirebaseAsStaticFramework = true
+
+  pod 'Firebase/Core' 
+  pod 'GoogleUtilities',
+
+  use_react_native!(
+    :path => config[:reactNativePath],
+    # An absolute path to your application root.
+    :app_path => "#{Pod::Config.instance.installation_root}/.."
+  )
+
+  post_install do |installer|
+    fix_fmt_consteval(installer.sandbox.root.to_s)
+    react_native_post_install(
+      installer,
+      config[:reactNativePath],
+      :mac_catalyst_enabled => false,
+      # :ccache_enabled => true
+    )
+
+    # Resolve Codegen paths from the workspace, not the pod-install process cwd.
+    installer.pods_project.targets.each do |pod_target|
+      next unless pod_target.name == 'ReactCodegen'
+      pod_target.shell_script_build_phases.each do |phase|
+        next unless phase.name == '[CP-User] Generate Specs'
+        phase.shell_script = phase.shell_script
+          .gsub(/^export RCT_SCRIPT_RN_DIR=.*$/, 'export RCT_SCRIPT_RN_DIR="$PODS_ROOT/../../node_modules/react-native"')
+          .gsub(/^export RCT_SCRIPT_APP_PATH=.*$/, 'export RCT_SCRIPT_APP_PATH="$PODS_ROOT/../.."')
+      end
+    end
+  end
+end

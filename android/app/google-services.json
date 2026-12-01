@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "156872402777",
+    "project_id": "indoretalk-android-a0dc7",
+    "storage_bucket": "indoretalk-android-a0dc7.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:156872402777:android:3dcd5f3bcd2895a348ce48",
+        "android_client_info": {
+          "package_name": "com.indoretalk.com"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClWnLwIsuJn7vf5GoHq8iEzNbEp2VR_Qk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
